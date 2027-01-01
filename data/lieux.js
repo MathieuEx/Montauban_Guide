@@ -58,3 +58,9 @@ window.LIEUX = [
     horaires: "Samedi, de 15h à 19h (à titre indicatif)", tarif: "Gratuit", duree: "20 min", creneau: "tard", badge: "À partir de 15h"
   }
 ];
+
+// Gare : repère fixe, affiché sur la carte des deux onglets.
+window.GARE = {
+  nom: "Gare de Montauban-Ville-Bourbon", lat: 44.0143, lon: 1.3415,
+  info: "Comptez 15 à 20 min à pied jusqu'au centre et à l'église Saint-Jacques."
+};

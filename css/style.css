@@ -72,10 +72,12 @@ button:not(.num){min-height:46px;padding:0 20px;border:0;border-radius:8px;backg
 textarea{font:14px/1.4 ui-monospace,monospace;margin-top:12px}
 
 .pin{width:30px;height:30px;border:2px solid var(--fond);box-shadow:0 1px 4px #0006}
+.pin.gare{width:52px;background:var(--encre);color:var(--fond);font-size:15px}
 .pin.fav{background:var(--brique);color:var(--fond)}
 .actif .pin,.pin.on{transform:scale(1.35);background:var(--encre);color:var(--fond)}
 .leaflet-interactive.fond{pointer-events:none}
 .f-eau{fill:var(--eau)}.f-vert{fill:var(--vert)}.f-place{fill:var(--rue)}.f-bati{fill:var(--bati)}.f-monument{fill:var(--brique)}
+.f-rail{stroke:var(--doux);fill:none}
 .f-rue,.f-grand,.f-pieton{stroke:var(--rue);fill:none}
 .nomrue{display:grid;place-items:center;overflow:visible!important;pointer-events:none!important}
 .nomrue span{white-space:nowrap;font-size:12px;font-weight:600;color:var(--doux);paint-order:stroke;-webkit-text-stroke:3px var(--sol)}

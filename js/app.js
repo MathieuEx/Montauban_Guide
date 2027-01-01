@@ -20,8 +20,8 @@
 
   // ---------- Carte ----------
   const F = window.FOND;
-  const carte = L.map("carte", { minZoom: 15, maxZoom: 19, zoomSnap: .5, scrollWheelZoom: true,
-    maxBounds: [[44.0108, 1.3445], [44.0222, 1.3615]], maxBoundsViscosity: .8 }).setView(CENTRE, 16);
+  const carte = L.map("carte", { minZoom: 14, maxZoom: 19, zoomSnap: .5, scrollWheelZoom: true,
+    maxBounds: [[44.0035, 1.3325], [44.0285, 1.3665]], maxBoundsViscosity: .8 }).setView(CENTRE, 16);
   carte.attributionControl.setPrefix("").addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Overture Maps');
   carte.zoomControl.setPosition("topright");
   for (const [b, t] of [["in", "Zoomer"], ["out", "Dézoomer"]]) {
@@ -31,6 +31,7 @@
   couche("eau"); couche("vert"); couche("place");
   const rues = { grand: 9, rue: 5, pieton: 3.5 };
   const voies = Object.entries(rues).map(([n, w]) => [couche(n, { stroke: true, fill: false, weight: w, opacity: 1 }), w]);
+  couche("rail", { stroke: true, fill: false, weight: 1, opacity: .5 });
   couche("bati"); couche("monument");
   const noms = L.layerGroup().addTo(carte);
   const nomsRues = () => {
@@ -49,6 +50,11 @@
     }
   };
   carte.on("zoomend", nomsRues); nomsRues();
+  const G = window.GARE;
+  L.marker([G.lat, G.lon], { title: G.nom, alt: G.nom, riseOnHover: true,
+    icon: L.divIcon({ className: "", iconSize: [52, 30], popupAnchor: [0, -14], html: `<div class="pin gare">Gare</div>` }) })
+    .bindPopup(`<b>${esc(G.nom)}</b>${esc(G.info)}<br><a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${G.lat},${G.lon}&destination=44.01753,1.353" target="_blank" rel="noopener">Itinéraire vers l'église</a>`, { maxWidth: 210 })
+    .addTo(carte);
   const reperes = L.layerGroup().addTo(carte);
   let pins = {};
 
@@ -116,7 +122,8 @@
         .bindPopup(`<b>${esc(o.nom)}</b>${esc(r ? o.prixInfo : o.badge)}<br><a href="#f-${o.id}" data-fiche="${o.id}">Voir la fiche</a>`)
         .on("click", () => choisir(o.id, true)).addTo(reperes);
     });
-    if (cadrer && liste.length) carte.fitBounds(liste.map(o => [o.lat, o.lon]), { padding: [34, 34], maxZoom: 18, animate: false });
+    // La gare n'entre dans le cadrage que pour la balade : les restaurants sont trop serrés pour dézoomer.
+    if (cadrer && liste.length) carte.fitBounds((r ? liste : [...liste, G]).map(o => [o.lat, o.lon]), { padding: [34, 34], maxZoom: 18, animate: false });
   };
 
   // ---------- Événements ----------
