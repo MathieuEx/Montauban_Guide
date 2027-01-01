@@ -8,7 +8,7 @@ window.LIEUX = [
     horaires: "Samedi, de 7h à 12h environ", tarif: "Gratuit", duree: "30 min", creneau: "avant", badge: "Avant 12h"
   },
   {
-    id: "maison-du-crieur", nom: "Maison du Crieur", lat: 44.0181, lon: 1.3537,
+    id: "maison-du-crieur", nom: "Maison du Crieur", lat: 44.01811, lon: 1.35385,
     adresse: "2 rue Gillaque, angle de la place Nationale",
     texte: "C'est ici, selon la tradition, que le crieur public annonçait le prix des marchandises. L'immeuble garde une tourelle du XVe siècle et accueille des expositions. Chaque samedi à 11h44, clin d'œil à la fondation de la ville en 1144, le crieur fait son annonce.",
     horaires: "Du mardi au samedi, de 11h à 18h", tarif: "Gratuit", duree: "20 min", creneau: "ouvert", badge: "Ouvert de 12h à 15h30",
@@ -23,7 +23,7 @@ window.LIEUX = [
   {
     id: "marche-couvert", nom: "Marché couvert", lat: 44.01789, lon: 1.35463,
     adresse: "11 place Nationale",
-    texte: "Quelques étals gourmands directement sous les arcades : pratique pour composer un pique-nique avant la fermeture.",
+    texte: "Bouchers, fromagers, boulangers et traiteurs, directement sous les arcades : pratique pour composer un pique-nique avant la fermeture.",
     horaires: "Samedi, de 8h à 13h", tarif: "Gratuit", duree: "15 min", creneau: "avant", badge: "Avant 13h"
   },
   {
@@ -35,7 +35,7 @@ window.LIEUX = [
   {
     id: "musee-ingres", nom: "Musée Ingres Bourdelle", lat: 44.01689, lon: 1.35165,
     adresse: "19 rue de l'Hôtel de Ville",
-    texte: "L'ancien palais épiscopal réunit les deux enfants du pays : le peintre Ingres et le sculpteur Bourdelle. La meilleure option au frais, ou à l'abri s'il pleut.",
+    texte: "L'ancien palais épiscopal réunit les deux enfants du pays : le peintre Ingres et le sculpteur Bourdelle. La meilleure option au frais, ou à l'abri s'il pleut. Son salon de thé « Chez Madeleine » est accessible sans billet.",
     horaires: "Samedi, de 10h à 19h", tarif: "10 €, réduit 5 €, gratuit avant 18 ans", duree: "1h à 1h30", creneau: "ouvert", badge: "Ouvert de 12h à 15h30",
     tel: "05 63 22 12 91", site: "https://museeingresbourdelle.com"
   },
