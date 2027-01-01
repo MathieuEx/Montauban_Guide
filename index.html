@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Montauban un samedi</title>
-<meta name="claude:search" content="Guide de mariage en deux onglets pour visiter Montauban un samedi entre 12h et 15h30. Les invités y trouvent les lieux à voir et les restaurants, triables par prix, avec une carte du centre-ville. Les mariés peuvent y noter les restaurants. Illustration de la place Nationale en brique rose.">
-<meta name="description" content="Que voir et où déjeuner à Montauban un samedi, entre 12h et 15h30 : le guide des mariés pour leurs invités.">
+<meta name="claude:search" content="Guide de mariage en trois onglets pour visiter Montauban un samedi entre 12h et 15h30. Les invités y trouvent les lieux à voir les restaurants, triables par prix, et les bars, avec une carte du centre-ville. Les mariés peuvent y noter les adresses. Illustration de la place Nationale en brique rose.">
+<meta name="description" content="Que voir, où déjeuner et où boire un verre à Montauban un samedi, entre 12h et 15h30 : le guide des mariés pour leurs invités.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap">
@@ -16,13 +16,14 @@
   <svg id="decor" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="titre">
     <h1>Montauban, un samedi</h1>
-    <p>De 12h à 15h30, la ville rose est à vous. Voici quoi voir et où déjeuner, tout à pied.</p>
+    <p>De 12h à 15h30, la ville rose est à vous. Voici quoi voir, où déjeuner et où boire un verre, tout à pied.</p>
   </div>
 </header>
 
 <nav role="tablist" aria-label="Rubriques du guide">
   <a role="tab" id="tab-lieux" href="#a-voir" aria-controls="liste">À voir</a>
   <a role="tab" id="tab-restos" href="#restaurants" aria-controls="liste">Où manger</a>
+  <a role="tab" id="tab-bars" href="#bars" aria-controls="liste">Boire un verre</a>
 </nav>
 
 <main>
@@ -62,9 +63,9 @@
   </div>
   <div id="maries">
     <h2>Espace mariés</h2>
-    <p id="aide">Vous êtes les mariés ? Notez ici les restaurants que vous connaissez.</p>
+    <p id="aide">Vous êtes les mariés ? Notez ici les restaurants et les bars que vous connaissez.</p>
     <p class="actions">
-      <button id="noter" type="button">Noter les restaurants</button>
+      <button id="noter" type="button">Noter les adresses</button>
       <button id="copier" type="button" hidden>Copier nos notes</button>
     </p>
     <textarea id="export" readonly hidden rows="8" aria-label="Contenu à coller dans data/notes.js"></textarea>
@@ -74,6 +75,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data/lieux.js"></script>
 <script src="data/restaurants.js"></script>
+<script src="data/bars.js"></script>
 <script src="data/notes.js"></script>
 <script src="data/fond-de-carte.js"></script>
 <script src="js/app.js"></script>

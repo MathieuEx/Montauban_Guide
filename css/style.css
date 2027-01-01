@@ -94,5 +94,5 @@ textarea{font:14px/1.4 ui-monospace,monospace;margin-top:12px}
   header{height:440px}
   #decor{top:auto;bottom:0;height:330px}
 }
-@media(max-width:480px){fieldset{grid-template-columns:minmax(0,1fr)}nav a{flex:1}#cartes>li{padding-inline:6px}}
+@media(max-width:480px){fieldset{grid-template-columns:minmax(0,1fr)}nav{gap:4px;padding-inline:10px}nav a{flex:1 1 auto;font-size:17px;padding:0 6px;white-space:nowrap}#cartes>li{padding-inline:6px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.pin{transition:transform .15s}}

@@ -84,6 +84,9 @@
     <p class="texte">${esc(o.texte)}</p><dl>${ligne("Horaires", o.horaires)}${ligne("Adresse", o.adresse)}</dl>${avis(o)}`,
     `<span class="prix">${esc(o.prixInfo)}</span>`, o.coupDeCoeur ? "coeur" : "");
 
+  const ficheBar = (o, i) => fiche(o, i, `<p class="sous">${esc(o.cuisine)}, ${marche(o)}</p><span class="badge">${esc(o.badge)}</span>
+    <p class="texte">${esc(o.texte)}</p><dl>${ligne("Horaires", o.horaires)}${ligne("Adresse", o.adresse)}</dl>${avis(o)}`, "", o.coupDeCoeur ? "coeur" : "");
+
   // ---------- Tri et filtres ----------
   // Les valeurs inconnues passent toujours à la fin, quel que soit le sens du tri.
   const par = (f, sens = 1) => (a, b) => { const x = f(a), y = f(b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : (x - y) * sens; };
@@ -97,7 +100,15 @@
   };
 
   // ---------- Affichage ----------
-  const surRestos = () => location.hash === "#restaurants";
+  const RUBRIQUES = {
+    "a-voir": { onglet: "tab-lieux", liste: () => window.LIEUX, fiche: ficheLieu, titre: "Une balade dans le centre",
+      intro: "Tout se fait à pied. Les lieux sont numérotés dans l'ordre d'une boucle, du marché à la cathédrale." },
+    "restaurants": { onglet: "tab-restos", liste: restos, fiche: ficheResto, titre: "Où déjeuner",
+      intro: "Triez selon votre budget. Le prix indiqué est celui du plat ou de la formule d'appel, pour une personne." },
+    "bars": { onglet: "tab-bars", liste: () => window.BARS, fiche: ficheBar, titre: "Où boire un verre",
+      intro: "Un café, une bière ou un verre de vin : tout est à quelques minutes à pied." }
+  };
+  const rubrique = () => RUBRIQUES[location.hash.slice(1)] ? location.hash.slice(1) : "a-voir";
   const choisir = (id, defiler) => {
     document.querySelectorAll("#cartes .actif").forEach(e => e.classList.remove("actif"));
     Object.values(pins).forEach(p => p.getElement()?.firstChild.classList.remove("on"));
@@ -106,15 +117,14 @@
     if (defiler && innerWidth > 820) li.scrollIntoView({ block: "center" });
   };
   const afficher = cadrer => {
-    const r = surRestos(), liste = r ? restos() : window.LIEUX;
-    $("tab-lieux").setAttribute("aria-selected", !r); $("tab-restos").setAttribute("aria-selected", r);
-    $("liste").setAttribute("aria-labelledby", r ? "tab-restos" : "tab-lieux");
+    const cle = rubrique(), R = RUBRIQUES[cle], r = cle === "restaurants", liste = R.liste();
+    Object.values(RUBRIQUES).forEach(x => $(x.onglet).setAttribute("aria-selected", x === R));
+    $("liste").setAttribute("aria-labelledby", R.onglet);
     $("filtres").hidden = !r;
-    $("intitule").textContent = r ? "Où déjeuner" : "Une balade dans le centre";
-    $("intro").textContent = r ? "Triez selon votre budget. Le prix indiqué est celui du plat ou de la formule d'appel, pour une personne."
-      : "Tout se fait à pied. Les lieux sont numérotés dans l'ordre d'une boucle, du marché à la cathédrale.";
+    $("intitule").textContent = R.titre;
+    $("intro").textContent = R.intro;
     $("compte").textContent = r ? `${liste.length} ${liste.length > 1 ? "adresses" : "adresse"}` : "";
-    $("cartes").innerHTML = liste.map(r ? ficheResto : ficheLieu).join("") || `<li class="vide">Aucune adresse dans ce budget.</li>`;
+    $("cartes").innerHTML = liste.map(R.fiche).join("") || `<li class="vide">Aucune adresse dans ce budget.</li>`;
     reperes.clearLayers(); pins = {};
     liste.forEach((o, i) => {
       pins[o.id] = L.marker([o.lat, o.lon], { title: o.nom, alt: `${i + 1}. ${o.nom}`, riseOnHover: true, zIndexOffset: o.coupDeCoeur || o.ceremonie ? 500 : 0,
@@ -122,8 +132,8 @@
         .bindPopup(`<b>${esc(o.nom)}</b>${esc(r ? o.prixInfo : o.badge)}<br><a href="#f-${o.id}" data-fiche="${o.id}">Voir la fiche</a>`)
         .on("click", () => choisir(o.id, true)).addTo(reperes);
     });
-    // La gare n'entre dans le cadrage que pour la balade : les restaurants sont trop serrés pour dézoomer.
-    if (cadrer && liste.length) carte.fitBounds((r ? liste : [...liste, G]).map(o => [o.lat, o.lon]), { padding: [34, 34], maxZoom: 18, animate: false });
+    // La gare n'entre dans le cadrage que pour la balade : les autres adresses sont trop serrées pour dézoomer.
+    if (cadrer && liste.length) carte.fitBounds((cle === "a-voir" ? [...liste, G] : liste).map(o => [o.lat, o.lon]), { padding: [34, 34], maxZoom: 18, animate: false });
   };
 
   // ---------- Événements ----------
@@ -146,11 +156,11 @@
   const texteNotes = () => `// Notes des mariés : note de 0 à 5, ou null si pas encore noté.\nwindow.NOTES = ${JSON.stringify(notes, null, 2)};\n`;
   $("noter").addEventListener("click", () => {
     edition = !edition;
-    $("noter").textContent = edition ? "Terminer" : "Noter les restaurants";
+    $("noter").textContent = edition ? "Terminer" : "Noter les adresses";
     $("copier").hidden = !edition; $("export").hidden = true;
     $("aide").textContent = edition ? "Vos notes restent sur cet appareil. Pour que les invités les voient, copiez-les puis collez-les dans le fichier data/notes.js."
-      : "Vous êtes les mariés ? Notez ici les restaurants que vous connaissez.";
-    if (!surRestos()) location.hash = "restaurants"; else afficher();
+      : "Vous êtes les mariés ? Notez ici les restaurants et les bars que vous connaissez.";
+    if (rubrique() === "a-voir") location.hash = "restaurants"; else afficher();
     if (edition) $("liste").scrollIntoView();
   });
   $("cartes").addEventListener("change", e => {
@@ -160,7 +170,7 @@
     try { localStorage.setItem(CLE, JSON.stringify(notes)); } catch {}
     // Seul le bloc d'avis est redessiné : la fiche ne change pas de place pendant la saisie.
     const boite = document.createElement("div");
-    boite.innerHTML = avis(window.RESTAURANTS.find(o => o.id === id));
+    boite.innerHTML = avis([...window.RESTAURANTS, ...window.BARS].find(o => o.id === id));
     $("f-" + id).querySelector(".avis").replaceWith(boite.querySelector(".avis"));
     $(cible)?.focus({ preventScroll: true });
   });
