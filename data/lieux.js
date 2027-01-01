@@ -21,7 +21,7 @@ window.LIEUX = [
     horaires: "Accessible à toute heure", tarif: "Gratuit", duree: "20 min", creneau: "ouvert", badge: "Ouvert de 12h à 15h30"
   },
   {
-    id: "marche-couvert", nom: "Marché couvert", lat: 44.01789, lon: 1.35463,
+    id: "marche-couvert", nom: "Marché couvert", lat: 44.01772, lon: 1.3546,
     adresse: "11 place Nationale",
     texte: "Bouchers, fromagers, boulangers et traiteurs, directement sous les arcades : pratique pour composer un pique-nique avant la fermeture.",
     horaires: "Samedi, de 8h à 13h", tarif: "Gratuit", duree: "15 min", creneau: "avant", badge: "Avant 13h"

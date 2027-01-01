@@ -8,7 +8,7 @@ window.BARS = [
     horaires: "Samedi, de 9h à 2h", badge: "Le bar de vos fiancés", coupDeCoeur: true
   },
   {
-    id: "o-temple-bar", nom: "O'Temple Bar", cuisine: "Pub irlandais", lat: 44.01732, lon: 1.35419,
+    id: "o-temple-bar", nom: "O'Temple Bar", cuisine: "Pub irlandais", lat: 44.01739, lon: 1.35424,
     adresse: "22 place Nationale", tel: "05 63 66 17 02", site: "https://otemplebar.fr/",
     texte: "Bières irlandaises, whiskys et cocktails, avec billard et jeux de bar. Sa terrasse est installée sous les arcades de la place Nationale.",
     horaires: "Samedi, de 9h à 1h", badge: "Ouvert de 12h à 15h30"
@@ -32,7 +32,7 @@ window.BARS = [
     horaires: "Samedi, de 6h30 à 2h", badge: "Ouvert de 12h à 15h30"
   },
   {
-    id: "l-agora", nom: "L'Agora", cuisine: "Bar, tapas et cocktails", lat: 44.01792, lon: 1.35431,
+    id: "l-agora", nom: "L'Agora", cuisine: "Bar, tapas et cocktails", lat: 44.0178, lon: 1.35426,
     adresse: "9 place Nationale", tel: "05 63 63 05 74",
     texte: "Un café ou un cocktail sur la place Nationale, avec 40 places en terrasse.",
     horaires: "Ouvert tous les jours, horaires précis à confirmer", badge: "Horaires à confirmer"

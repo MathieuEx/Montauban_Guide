@@ -41,6 +41,24 @@ window.RESTAURANTS = [
     prix: 15, prixInfo: "Environ 15 à 20 € par personne", horaires: "Samedi midi, de 12h à 14h (à confirmer)", fin: 14
   },
   {
+    id: "maison-seguier", nom: "Maison Seguier", cuisine: "Focaccias, glaces, aperitivo", lat: 44.01646, lon: 1.35517,
+    adresse: "47 rue de la Résistance", tel: "05 63 22 11 57", site: "https://www.maisonseguier.com/",
+    texte: "Des focaccias généreuses à midi, des glaces artisanales l'après-midi, puis l'aperitivo à l'italienne.",
+    prix: 10, prixInfo: "À partir de 10 €", horaires: "Samedi, de 9h30 à 22h en continu", fin: 22
+  },
+  {
+    id: "le-refuge", nom: "Le Refuge", cuisine: "Spécialités de montagne, crêperie", lat: 44.01897, lon: 1.35396,
+    adresse: "31 rue de la Comédie", tel: "05 63 91 58 06", site: "http://www.lerefuge82.fr/",
+    texte: "Tartiflettes, raclettes et fondues, mais aussi des galettes. Le service de midi est court : réservez et arrivez à l'heure.",
+    prix: 10, prixInfo: "Galette 10 €, tartiflette 18 €", horaires: "Samedi midi, de 12h à 13h", fin: 13
+  },
+  {
+    id: "le-chalet", nom: "Le Chalet", cuisine: "Crêperie", lat: 44.01694, lon: 1.35509,
+    adresse: "12 rue Jules-Michelet", site: "https://www.instagram.com/lechalet82000/",
+    texte: "Une crêperie en plein centre, qui propose aussi des crêpes à emporter.",
+    prix: null, prixInfo: "Prix à compléter", horaires: "Samedi, de 10h à 14h, puis de 16h à 19h", fin: 14
+  },
+  {
     id: "circonstances", nom: "Circonstances", cuisine: "Bistrot moderne", lat: 44.01712, lon: 1.35367,
     adresse: "50 rue de la République", tel: "05 64 72 32 05", site: "https://www.circonstances-montauban.fr/",
     texte: "Cuisine française contemporaine, tournée vers les produits locaux.",
@@ -59,7 +77,7 @@ window.RESTAURANTS = [
     prix: 19, prixInfo: "Menus de 19 à 42 €", horaires: "Samedi midi, dès 12h, cuisine jusqu'à 14h au moins", fin: 14
   },
   {
-    id: "le-miroir", nom: "Brasserie Le Miroir", cuisine: "Terroir du Sud-Ouest", lat: 44.01782, lon: 1.35381,
+    id: "le-miroir", nom: "Brasserie Le Miroir", cuisine: "Terroir du Sud-Ouest", lat: 44.01779, lon: 1.35391,
     adresse: "4 place Nationale", tel: "05 63 20 20 90", site: "http://www.brasserie-le-miroir-restaurant-montauban.com/",
     texte: "Cuisine maison et produits du terroir, directement sur la place Nationale.",
     prix: 20, prixInfo: "Menu autour de 20 €", horaires: "Samedi midi, de 12h à 14h", fin: 14
