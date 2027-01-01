@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Montauban un samedi</title>
+<meta name="claude:search" content="Guide de mariage en deux onglets pour visiter Montauban un samedi entre 12h et 15h30. Les invités y trouvent les lieux à voir et les restaurants, triables par prix, avec une carte du centre-ville. Les mariés peuvent y noter les restaurants. Illustration de la place Nationale en brique rose.">
+<meta name="description" content="Que voir et où déjeuner à Montauban un samedi, entre 12h et 15h30 : le guide des mariés pour leurs invités.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <svg id="decor" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="titre">
+    <h1>Montauban, un samedi</h1>
+    <p>De 12h à 15h30, la ville rose est à vous. Voici quoi voir et où déjeuner, tout à pied.</p>
+  </div>
+</header>
+
+<nav role="tablist" aria-label="Rubriques du guide">
+  <a role="tab" id="tab-lieux" href="#a-voir" aria-controls="liste">À voir</a>
+  <a role="tab" id="tab-restos" href="#restaurants" aria-controls="liste">Où manger</a>
+</nav>
+
+<main>
+  <section id="liste" role="tabpanel" aria-labelledby="tab-lieux">
+    <h2 id="intitule"></h2>
+    <p id="intro"></p>
+    <form id="filtres" hidden>
+      <label for="tri">Trier par
+        <select id="tri">
+          <option value="prix">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="note">Note des mariés</option>
+          <option value="distance">Distance de la place Nationale</option>
+          <option value="fin">Service le plus tardif</option>
+        </select>
+      </label>
+      <label for="budget">Budget
+        <select id="budget">
+          <option value="">Tous les prix</option>
+          <option value="0-15">Moins de 15 €</option>
+          <option value="15-22">De 15 à 22 €</option>
+          <option value="22-999">Plus de 22 €</option>
+        </select>
+      </label>
+    </form>
+    <p id="compte" aria-live="polite"></p>
+    <ol id="cartes"></ol>
+  </section>
+  <aside><div id="carte" role="region" aria-label="Carte du centre de Montauban"></div></aside>
+</main>
+
+<footer>
+  <div>
+    <h2>Avant de partir</h2>
+    <p>Horaires et prix relevés en ligne en janvier 2027. Ils peuvent changer : un coup de fil évite une mauvaise surprise, surtout pour un groupe. À Montauban, la plupart des cuisines ferment à 14h.</p>
+  </div>
+  <div id="maries">
+    <h2>Espace mariés</h2>
+    <p id="aide">Vous êtes les mariés ? Notez ici les restaurants que vous connaissez.</p>
+    <p class="actions">
+      <button id="noter" type="button">Noter les restaurants</button>
+      <button id="copier" type="button" hidden>Copier nos notes</button>
+    </p>
+    <textarea id="export" readonly hidden rows="8" aria-label="Contenu à coller dans data/notes.js"></textarea>
+  </div>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/lieux.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="data/notes.js"></script>
+<script src="data/fond-de-carte.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
