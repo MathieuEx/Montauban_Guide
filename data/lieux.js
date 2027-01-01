@@ -30,7 +30,7 @@ window.LIEUX = [
     id: "saint-jacques", nom: "Église Saint-Jacques", lat: 44.01753, lon: 1.353,
     adresse: "Place Victor-Hugo, rue de la République",
     texte: "Avant d'entrer, cherchez à la base du clocher les impacts de boulets : ils datent du siège de Montauban par Louis XIII, en 1621.",
-    horaires: "Extérieur visible à toute heure, intérieur à vérifier", tarif: "Gratuit", duree: "15 min", creneau: "verifier", badge: "Intérieur à vérifier"
+    horaires: "Extérieur visible à toute heure", tarif: "Gratuit", duree: "15 min", creneau: "ouvert", badge: "Lieu de la cérémonie", ceremonie: true
   },
   {
     id: "musee-ingres", nom: "Musée Ingres Bourdelle", lat: 44.01689, lon: 1.35165,

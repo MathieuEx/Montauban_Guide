@@ -73,7 +73,7 @@
   };
 
   const ficheLieu = (o, i) => fiche(o, i, `<span class="badge ${o.creneau}">${esc(o.badge)}</span>
-    <p class="texte">${esc(o.texte)}</p><dl>${ligne("Horaires", o.horaires)}${ligne("Tarif", o.tarif)}${ligne("Comptez", o.duree)}${ligne("Adresse", o.adresse)}</dl>`);
+    <p class="texte">${esc(o.texte)}</p><dl>${ligne("Horaires", o.horaires)}${ligne("Tarif", o.tarif)}${ligne("Comptez", o.duree)}${ligne("Adresse", o.adresse)}</dl>`, "", o.ceremonie ? "coeur" : "");
   const ficheResto = (o, i) => fiche(o, i, `<p class="sous">${esc(o.cuisine)}, ${marche(o)}</p>${o.coupDeCoeur ? `<span class="badge">Notre coup de cœur</span>` : ""}
     <p class="texte">${esc(o.texte)}</p><dl>${ligne("Horaires", o.horaires)}${ligne("Adresse", o.adresse)}</dl>${avis(o)}`,
     `<span class="prix">${esc(o.prixInfo)}</span>`, o.coupDeCoeur ? "coeur" : "");
@@ -111,8 +111,8 @@
     $("cartes").innerHTML = liste.map(r ? ficheResto : ficheLieu).join("") || `<li class="vide">Aucune adresse dans ce budget.</li>`;
     reperes.clearLayers(); pins = {};
     liste.forEach((o, i) => {
-      pins[o.id] = L.marker([o.lat, o.lon], { title: o.nom, alt: `${i + 1}. ${o.nom}`, riseOnHover: true, zIndexOffset: o.coupDeCoeur ? 500 : 0,
-        icon: L.divIcon({ className: "", iconSize: [30, 30], popupAnchor: [0, -14], html: `<div class="pin${o.coupDeCoeur ? " fav" : ""}">${i + 1}</div>` }) })
+      pins[o.id] = L.marker([o.lat, o.lon], { title: o.nom, alt: `${i + 1}. ${o.nom}`, riseOnHover: true, zIndexOffset: o.coupDeCoeur || o.ceremonie ? 500 : 0,
+        icon: L.divIcon({ className: "", iconSize: [30, 30], popupAnchor: [0, -14], html: `<div class="pin${o.coupDeCoeur || o.ceremonie ? " fav" : ""}">${i + 1}</div>` }) })
         .bindPopup(`<b>${esc(o.nom)}</b>${esc(r ? o.prixInfo : o.badge)}<br><a href="#f-${o.id}" data-fiche="${o.id}">Voir la fiche</a>`)
         .on("click", () => choisir(o.id, true)).addTo(reperes);
     });
